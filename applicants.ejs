@@ -1,0 +1,14 @@
+<%- include('partials/header') %>
+<h2>Applicants for <%= internship.title %></h2>
+<% if (applications.length === 0) { %><p>No applicants yet.</p><% } %>
+<div class="cards">
+  <% applications.forEach(function(a){ %>
+    <div class="card">
+      <h3><%= a.student.name %></h3>
+      <p><%= a.student.email %></p>
+      <p><%= a.coverLetter ? a.coverLetter.substring(0,200) : '' %></p>
+      <% if (a.resumeLink) { %><a href="<%= a.resumeLink %>" target="_blank">Resume</a><% } %>
+    </div>
+  <% }) %>
+</div>
+<%- include('partials/footer') %>

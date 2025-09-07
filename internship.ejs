@@ -1,0 +1,10 @@
+<%- include('partials/header') %>
+<h2><%= internship.title %></h2>
+<p><strong><%= internship.company %></strong> - <%= internship.location %></p>
+<p><%= internship.description %></p>
+<form action="/student/internship/<%= internship._id %>/apply" method="post" class="form">
+  <textarea name="coverLetter" placeholder="Cover letter"></textarea>
+  <input name="resumeLink" placeholder="Resume URL (optional)" />
+  <button class="btn" type="submit">Apply</button>
+</form>
+<%- include('partials/footer') %>

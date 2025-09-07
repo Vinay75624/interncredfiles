@@ -1,0 +1,24 @@
+<%- include('partials/header') %>
+
+<div class="top-row">
+  <h2>Your internships</h2>
+  <a href="/recruiter/post" class="btn">Post Internship</a>
+</div>
+
+<% if (internships.length === 0) { %>
+  <p>No internships yet. Post one to get applicants.</p>
+<% } %>
+
+<div class="cards">
+  <% internships.forEach(function(i){ %>
+    <div class="card">
+      <h3><%= i.title %></h3>
+      <p><%= i.company %></p>
+      <p><%= i.location %> &middot; <%= i.stipend %></p>
+      <p><%= i.description.substring(0,200) %>...</p>
+      <a href="/recruiter/internship/<%= i._id %>/applicants" class="btn ghost">View Applicants</a>
+    </div>
+  <% }) %>
+</div>
+
+<%- include('partials/footer') %>

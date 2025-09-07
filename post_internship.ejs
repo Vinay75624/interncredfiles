@@ -1,0 +1,12 @@
+<%- include('partials/header') %>
+<h2>Post an Internship</h2>
+<% if (typeof error !== 'undefined') { %><div class="error"><%= error %></div><% } %>
+<form action="/recruiter/post" method="post" class="form">
+  <input name="title" placeholder="Title" required value="<%= form && form.title ? form.title : '' %>"/>
+  <input name="company" placeholder="Company" required value="<%= form && form.company ? form.company : (user && user.company ? user.company : '') %>"/>
+  <input name="location" placeholder="Location" value="<%= form && form.location ? form.location : '' %>" />
+  <input name="stipend" placeholder="Stipend" value="<%= form && form.stipend ? form.stipend : '' %>" />
+  <textarea name="description" placeholder="Description" required><%= form && form.description ? form.description : '' %></textarea>
+  <button class="btn" type="submit">Post</button>
+</form>
+<%- include('partials/footer') %>
